@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">CoinPath</string>
+    <string name="nav_portfolio">Portfolio</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_news">News</string>
+    <string name="nav_learn">Learn</string>
+
+    <string name="paper_badge">PAPER PORTFOLIO · NO REAL MONEY</string>
+    <string name="disclaimer_short">Educational tracker only. No trading, deposits, or withdrawals.</string>
+    <string name="india_disclaimer">For educational awareness only. Not financial, legal, or tax advice. Consult a qualified Chartered Accountant for current Indian tax rules.</string>
+
+    <string name="portfolio_title">Portfolio</string>
+    <string name="portfolio_total_label">Simulated Value</string>
+    <string name="portfolio_add_holding">Add Holding</string>
+    <string name="portfolio_empty_title">Start your paper portfolio</string>
+    <string name="portfolio_empty_body">Practice tracking crypto in INR without risking real money. Add a simulated holding to see live P&amp;L and allocation.</string>
+    <string name="portfolio_live_markets">Live Markets (INR)</string>
+
+    <string name="alerts_title">Price Alerts</string>
+    <string name="alerts_add">New Alert</string>
+    <string name="alerts_empty_title">No price alerts yet</string>
+    <string name="alerts_empty_body">Set an INR target above or below the current price. Active alerts are checked when live prices refresh.</string>
+    <string name="alerts_channel_name">Price Target Alerts</string>
+    <string name="alerts_channel_desc">Local alerts when a tracked cryptocurrency crosses your target INR price.</string>
+
+    <string name="news_title">Crypto News</string>
+    <string name="news_read_full">Read Full Article</string>
+    <string name="news_empty_title">No headlines available</string>
+    <string name="news_empty_body">Pull down to load the latest CoinDesk and Cointelegraph updates.</string>
+
+    <string name="learn_title">Learn</string>
+    <string name="learn_subtitle">Master crypto fundamentals safely</string>
+    <string name="learn_quizzes_tab">Quizzes</string>
+    <string name="learn_glossary_tab">Glossary</string>
+    <string name="learn_india_tab">India Guide</string>
+
+    <string name="error_invalid_quantity">Enter a valid quantity greater than 0</string>
+    <string name="error_invalid_price">Enter a valid INR price greater than 0</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_close">Close</string>
+</resources>

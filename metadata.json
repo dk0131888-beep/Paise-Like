@@ -1,0 +1,6 @@
+{
+  "name": "CoinPath",
+  "description": "Educational crypto tracker in INR with simulated portfolio, price alerts, live news, and beginner quizzes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

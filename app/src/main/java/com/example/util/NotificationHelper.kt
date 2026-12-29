@@ -1,0 +1,64 @@
+package com.example.util
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import com.example.R
+import com.example.data.local.AlertCondition
+import com.example.data.local.PriceAlertEntity
+
+object NotificationHelper {
+    private const val CHANNEL_ID = "coinpath_price_alerts"
+
+    fun ensureChannel(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                context.getString(R.string.alerts_channel_name),
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = context.getString(R.string.alerts_channel_desc)
+            }
+            val manager = context.getSystemService(NotificationManager::class.java)
+            manager?.createNotificationChannel(channel)
+        }
+    }
+
+    fun hasNotificationPermission(context: Context): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+        } else {
+            true
+        }
+    }
+
+    fun notifyAlertTriggered(context: Context, alert: PriceAlertEntity, currentPriceInr: Double) {
+        if (!hasNotificationPermission(context)) return
+        ensureChannel(context)
+        val direction = if (alert.alertCondition == AlertCondition.ABOVE) "crossed above" else "dropped below"
+        val title = "${alert.symbol.uppercase()} alert triggered"
+        val text = "${alert.coinName} $direction ${Formatters.formatInr(alert.targetPriceInr)} (now ${Formatters.formatInr(currentPriceInr)})."
+
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setAutoCancel(true)
+            .build()
+
+        runCatching {
+            NotificationManagerCompat.from(context).notify(alert.id.toInt(), notification)
+        }
+    }
+}
